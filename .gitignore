@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.pyc
+*.sv
+*.v
+*.vhd
+*.dcp
+*.tar
+*.tar.gz
+*.pem
+*.manifest.json

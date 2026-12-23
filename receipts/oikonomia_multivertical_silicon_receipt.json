@@ -1,0 +1,46 @@
+﻿{
+  "pci_bdf": "0000:34:00.0",
+  "agfi_id": "agfi-094199e7954cd87a2",
+  "magic_id_hex": "0x4F494B32",
+  "measured_fpga_clock_mhz": 250.003,
+  "on_chip_gate_period_ns": 4.000,
+  "deep_unwind_10k": {
+    "steps": 10000,
+    "bit_drift": 0,
+    "elapsed_ms": 20.50
+  },
+  "robotics_100k": {
+    "commands": 100000,
+    "passed": 90000,
+    "blocked": 10000,
+    "p50_ns": 1110,
+    "p99_ns": 1130,
+    "p99_9_ns": 8780,
+    "max_ns": 22080,
+    "miss_100us": 0,
+    "miss_1ms": 0
+  },
+  "healthcare_50k": {
+    "commands": 50000,
+    "passed": 40000,
+    "blocked": 10000,
+    "egress_zero_on_all_faults": true,
+    "counter_parity_ok": true,
+    "p50_ns": 1110,
+    "p99_ns": 1130,
+    "max_ns": 13780
+  },
+  "finance_1m_pinned": {
+    "commands": 1000000,
+    "passed": 750000,
+    "blocked": 250001,
+    "elapsed_s": 2.411,
+    "sustained_kops": 414.76,
+    "p50_ns": 1280,
+    "p99_ns": 1300,
+    "p99_9_ns": 8930,
+    "p99_99_ns": 10380,
+    "max_ns": 131040,
+    "hardware_killswitch_zero_overshoot": true
+  }
+}

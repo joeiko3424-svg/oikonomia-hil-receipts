@@ -1,0 +1,23 @@
+{
+  "repository": "oikonomia-hil-receipts",
+  "agfi_id": "agfi-094199e7954cd87a2",
+  "magic_id_hex": "0x4F494B32",
+  "file_count": 15,
+  "sha256_manifest": {
+    ".gitignore": "86c2b7babc85fe93d0ade72b52b21dcdc3515ef201fae487994498973e2e8cb8",
+    "CITATION.cff": "1d39b6d81af62959f0203c6f5b8f0c89b4297b007103fe11b9946d254c47cbcb",
+    "LICENSE": "f26b055c79055dbe3264b0b5779c0784789898693ff92cdca502cef78a5c25b5",
+    "notebooks/oikonomia_brev_launchable.ipynb": "d108ee7604f72cc17fad0e5261ed4cab0526284339b8cdba469adb7e93046f2c",
+    "README.md": "1a4fa6eb7f6a7b314542f3c15ed59d8d66242dcaea51b87d17723276c44a681e",
+    "receipts/oikonomia_hil_silicon_receipt.json": "98aa435fd992689897f1bd56a5a74ee711c29a8a3f23753d8f6dbd845430e4ce",
+    "receipts/oikonomia_multivertical_silicon_receipt.json": "c0e0bc0ed86157fddf015c9206f6f7ad52ca228cf5fd36c1013faade3aadaccd",
+    "samples/openshell_agent_spend_ceiling_1k.csv": "ef0e3b2926f5f3bb2e7a223be9e803708ae7451dacb9075d084a099ed1f2ba58",
+    "samples/pretrade_notional_burst_1k.csv": "4e2a3879f69a515f5a91173c51125be003def9dedd02bfa3214dc3e0853364de",
+    "samples/ros2_servo_100us_1k.csv": "99959dcca744e61a7e097e015592f0460c67b2037b6ef06ccffecd7ced369875",
+    "samples/surgical_dosing_fault_1k.csv": "730476e86d845d452b7ed1cc7bf81a008da85706defc28750dbfc7bc91f51f6c",
+    "schemas/trace_input_schema.json": "ddcc093bdcc2db63a4d7e65acf6919c8df81bbfd569fe1517fcfa8be490a74f4",
+    "tools/format_trace.py": "733bd2adf0b1a35a2a7ad226036316136b99c99dfbbb99b38202b0c6893c77e7",
+    "tools/isaac_to_oikonomia.py": "3a0d7dd5bcba1caea300ba36d0099a55cda0adbfe29e2638c97514d06ee6e0b3",
+    "tools/measure_host_os_jitter.py": "2079b321ba261dc9e681326647ccbd1994af1fe93f059c070ca09e7b54ce1e8b"
+  }
+}

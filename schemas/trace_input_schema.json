@@ -1,0 +1,12 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OikonomiaSanitizedTraceInput",
+  "type": "object",
+  "required": ["cmd_val", "cmd_epoch", "auth_ok", "commit_flag"],
+  "properties": {
+    "cmd_val": { "type": "integer", "minimum": 0, "description": "Unsigned 64-bit scaled command value (force mN, micro-dose, or micro-USD notional)" },
+    "cmd_epoch": { "type": "integer", "minimum": 0, "description": "Unsigned 32-bit monotonic command sequence/timestamp epoch" },
+    "auth_ok": { "type": "integer", "enum": [0, 1], "description": "1 = valid upstream authority token, 0 = injected auth fault" },
+    "commit_flag": { "type": "integer", "enum": [0, 1], "description": "1 = valid commit strobe, 0 = injected policy/flag fault" }
+  }
+}

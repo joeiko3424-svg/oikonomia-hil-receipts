@@ -1,0 +1,14 @@
+﻿{
+  "pci_bdf": "0000:34:00.0",
+  "agfi_id": "agfi-094199e7954cd87a2",
+  "magic_id_hex": "0x4F494B32",
+  "measured_fpga_clock_mhz": 250.004,
+  "on_chip_gate_period_ns": 4.000,
+  "hil_commands_tested": 10000,
+  "silicon_passed_count": 5000,
+  "silicon_blocked_count": 5000,
+  "manifold_64step_unwind_bit_drift": 0,
+  "pcie_bar0_roundtrip_p50_ns": 1300,
+  "pcie_bar0_roundtrip_p99_ns": 1411,
+  "pcie_bar0_roundtrip_max_ns": 20480
+}
