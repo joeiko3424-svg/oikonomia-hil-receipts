@@ -42,7 +42,7 @@ python tools/format_trace.py samples/surgical_dosing_fault_1k.csv 500 50000
 
 Oikonomia provides **Verification-as-an-Output** - executing your sanitized command trace directly against locked `agfi-094199e7954cd87a2` hardware and returning the signed JSON silicon receipt and engineering report without requiring third-party AMI deployment or kernel drivers:
 
-1. **Free 1,000-Row Live Smoke Test (15-Min Zoom BAR0 Screen-Share or Async JSON Receipt):**
+1. **Free 1,000-Row Live Smoke Test (Async JSON Silicon Receipt):**
    Email your `.csv` and `.manifest.json` (up to 1,000 rows) to **`contact@oikonomia-platform.com`** with subject `HIL SMOKE TEST`.
 2. **[**Book Certified 100k-1M Command Trace-Replay & Fault-Injection Packet ($1,500, 48-Hr Turnaround)**](https://buy.stripe.com/14A28r6oyfzzdXL2dDb7y02):**
    Includes full CPU-pinned `BAR0` latency distribution (`p50` / `p99` / `p99.9` / `max`), `5/5` fault-injection zero-egress verification (`cap`, monotonic `epoch` anti-replay, `auth` token, `commit` flag, and cumulative `usage` ceiling), 10,000-step reversible manifold bit-drift check, and S3-archived JSON receipt suitable for internal **FDA 510(k) PCCP**, **ISO 10218**, or **Pre-Trade Risk** engineering appendices.
