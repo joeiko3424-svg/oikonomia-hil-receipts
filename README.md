@@ -1,6 +1,6 @@
+[![Launch Isaac & Host Jitter Bench on NVIDIA Brev](https://img.shields.io/badge/NVIDIA_Brev-Launch_Isaac_%26_Host_Jitter_Bench-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://brev.nvidia.com/launchable/deploy/now?launchableID=env-3Nu6snS9RhnYciJfFftPfezBpKi) [![Launch NemoClaw & OpenShell Gate on NVIDIA Brev](https://img.shields.io/badge/NVIDIA_Brev-Launch_NemoClaw_Agent_Spend_Gate-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://brev.nvidia.com/launchable/deploy/now?launchableID=env-3NwFF7cnhT37Hp2W5UE6RyrS5o0)
 
-[![Launch on NVIDIA Brev](https://brev-assets.s3.us-west-1.amazonaws.com/nv-lb-dark.svg)](https://brev.nvidia.com/launchable/deploy/now?launchableID=env-3Nu6snS9RhnYciJfFftPfezBpKi)
--# Oikonomia Hardware Safety Gate (`agfi-094199e7954cd87a2`) - Bare-Metal AWS F2 HIL Receipts & Trace Replay Kit
+# Oikonomia Hardware Safety Gate (`agfi-094199e7954cd87a2`) - Bare-Metal AWS F2 HIL Receipts & Trace Replay Kit
 
 Empirical hardware-in-the-loop (HIL) silicon receipts, JSON schemas, and zero-dependency client trace formatting utilities for **Oikonomia Layer-0** executing on physical **AMD/Xilinx Virtex UltraScale+ (`VU47P`)** FPGA silicon on AWS EC2 `f2.6xlarge` (`PCIe BDF 0000:34:00.0`).
 
@@ -69,6 +69,8 @@ python3 tools/format_trace.py samples/ros2_demo_1k.csv 250000 100000
 Enforces out-of-band numeric spend/action caps, monotonic tool-call replay nonces, and hardware capability tokens in `4.000 ns` on physical FPGA silicon:
 
 ```bash
+python3 tools/nemoclaw_mcp_to_oikonomia.py --demo --out samples/nemoclaw_demo_1k.csv
+python3 tools/format_trace.py samples/nemoclaw_demo_1k.csv 250000 100000
 python3 tools/format_trace.py samples/openshell_agent_spend_ceiling_1k.csv 250000 100000
 ```
 
