@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Oikonomia HIL Trace Formatter & Schema Validator (Client Utility - Zero Proprietary RTL)
 Validates sanitized robotics, surgical dosing, or pre-trade risk CSV streams for

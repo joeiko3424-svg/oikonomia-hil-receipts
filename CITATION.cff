@@ -1,4 +1,4 @@
-﻿cff-version: 1.2.0
+cff-version: 1.2.0
 message: "If you reference these empirical AWS F2 VU47P hardware-in-the-loop receipts or client trace utilities, please cite as below."
 title: "Oikonomia Hardware Safety Gate (agfi-094199e7954cd87a2): 1.16M+ Bare-Metal AWS F2 VU47P HIL Verification Receipts & Trace Formatting Utilities"
 authors:

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Local Host OS Scheduler & Guardrail Jitter Baseline
 Run locally to observe user-space wakeup/IPC tail spikes vs. 100 us (100,000 ns) servo/risk budgets.
