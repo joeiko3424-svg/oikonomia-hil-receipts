@@ -2,7 +2,7 @@
   "repository": "oikonomia-hil-receipts",
   "agfi_id": "agfi-094199e7954cd87a2",
   "magic_id_hex": "0x4F494B32",
-  "file_count": 18,
+  "file_count": 22,
   "sha256_manifest": {
     ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
     ".gitignore": "a20f9231681c0504c9a410e17b1e6aa933a55523a7a584627306d444e7db689e",
@@ -10,17 +10,21 @@
     "LICENSE": "97d6925562cf8a75237acdbb9516eb99a6f7072327484104978dbaf11118cace",
     "notebooks/nemoclaw_spend_gate.ipynb": "ab20118123ab7a03f16dce462ad27b31e9ab56745c3d2ec05a985b42f08f7580",
     "notebooks/oikonomia_brev_launchable.ipynb": "a96db566ab75fae7efdc7469d29706ecff006da8bfd46ad6520e1c6719f8ab8f",
-    "README.md": "7f9d868c2f932928d048200df82cad3871858957a10a266faf0dc535156e3b29",
+    "README.md": "7bd71bc85b060703ecc113649b89dbdcb47ef77e693e7035660b70ee238cbb01",
     "receipts/oikonomia_hil_silicon_receipt.json": "cbdca6dbe5698252f0c0424d3bfa023253303884ec8fe29f250f588fd0b18101",
     "receipts/oikonomia_multivertical_silicon_receipt.json": "a520f691b81cdd3effecd161ed114bffaa83dbe9792bdbd2940299f2e8e220a2",
+    "receipts/oikonomia_reference_attestation.intoto.json": "ac27a48ae8574879f3e38cd8a2766dafef3736860c41f7e36caecfa7c4ea801e",
     "samples/openshell_agent_spend_ceiling_1k.csv": "ef0e3b2926f5f3bb2e7a223be9e803708ae7451dacb9075d084a099ed1f2ba58",
     "samples/pretrade_notional_burst_1k.csv": "7215c9f8a7aa812c59c0348cf895b2dcc9b2b3dbe33efdced7d0fdd91da0fa4e",
     "samples/ros2_servo_100us_1k.csv": "1e7000e22b25cd10991cc623f2f78f71d85d86877521c8cb55d8891b08440492",
     "samples/surgical_dosing_fault_1k.csv": "4c0008ff8623f2e1d1a757c80cf81cf863b4ccfa943cb1f1ffbbe082d9530d61",
+    "schemas/oik-trace-v1.schema.json": "e6cf8be4653dfafc703c57f38cacdb0628d4c58eb68ab562d7377e0bf85c8642",
     "schemas/trace_input_schema.json": "6197beaffdf5677eda6224ea7e905929e597f4555d7c1aaa8561c9329bc4e35f",
     "tools/format_trace.py": "aa0e10712f6d743f630af22e51cef603d888244b4bc53a67e7efe3b76c0c0360",
     "tools/isaac_to_oikonomia.py": "3a0d7dd5bcba1caea300ba36d0099a55cda0adbfe29e2638c97514d06ee6e0b3",
     "tools/measure_host_os_jitter.py": "960c720e670d0ccec27764675dcc61b40271cdea5c71a09401fced40a63e7285",
-    "tools/nemoclaw_mcp_to_oikonomia.py": "69acd80652e2c1024b95a30469f3b98d5a9598c036dd54ad96764ceaaf652857"
+    "tools/nemoclaw_mcp_to_oikonomia.py": "69acd80652e2c1024b95a30469f3b98d5a9598c036dd54ad96764ceaaf652857",
+    "tools/oik_smoke.py": "8717b0fe43eb74f7b3f97cd808b4b2ebdf88384f6b4582017f552bcb7f853e6f",
+    "tools/oik_verify.py": "eddd1a02c748d4b259d8c671dcf8868c389fbb6c01f1b1b696f3b9e1ea8bfeca"
   }
 }

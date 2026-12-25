@@ -1,0 +1,38 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "receipts/oikonomia_multivertical_silicon_receipt.json",
+      "digest": {
+        "sha256": "a520f691b81cdd3effecd161ed114bffaa83dbe9792bdbd2940299f2e8e220a2"
+      }
+    }
+  ],
+  "predicateType": "https://oikonomia-platform.com/attestation/hil-receipt/v1",
+  "predicate": {
+    "schema_version": "OIK-TRACE-v1",
+    "tier": "TIER_2_CERTIFIED_REFERENCE",
+    "issuer": "Oikonomia Architektur, Inc.",
+    "hardware_anchor": {
+      "provider": "aws_ec2_f2",
+      "instance_type": "f2.6xlarge",
+      "fpga_part": "xcvu47p",
+      "pci_bdf": "0000:34:00.0",
+      "agfi_id": "agfi-094199e7954cd87a2",
+      "magic_id_hex": "0x4F494B32",
+      "measured_clock_mhz": 250.003,
+      "vivado_wns_ns": 0.097
+    },
+    "telemetry": {
+      "total_evaluations": 1160000,
+      "p50_ns": 1110,
+      "p99_ns": 1130,
+      "deadline_misses_100us": 0,
+      "clinical_fault_egress_zero_ratio": "10000/10000",
+      "sustained_kops": 414.76,
+      "killswitch_overshoot": 0,
+      "manifold_10k_unwind_bit_drift": 0
+    },
+    "disclaimer": "Live AWS F2 FPGA HIL verification output only. Not an ASIC tape-out or standalone FDA/ISO certification."
+  }
+}

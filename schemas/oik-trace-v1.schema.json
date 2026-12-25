@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oikonomia-platform.com/schemas/oik-trace/v1.0.0.json",
+  "title": "OIK-TRACE-v1",
+  "description": "Canonical 4-column uint64 hardware-in-the-loop (HIL) command trace specification for Oikonomia Layer-0 FPGA Safety Gate (agfi-094199e7954cd87a2).",
+  "type": "object",
+  "required": [
+    "cmd_val",
+    "cmd_epoch",
+    "auth_ok",
+    "commit_flag"
+  ],
+  "properties": {
+    "cmd_val": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Scaled unsigned 64-bit magnitude (robotics.torque_mNm | agent.spend_microusd | clinical.dose_ug | finance.notional_bps)."
+    },
+    "cmd_epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Strictly monotonic timestamp or nonce (uint32/uint64)."
+    },
+    "auth_ok": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Hardware capability/delegation token validity flag (1=valid, 0=revoked)."
+    },
+    "commit_flag": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Explicit hardware commit strobe (1=commit, 0=speculative/halt)."
+    }
+  },
+  "x-oikonomia-vertical-conventions": {
+    "robotics": "robotics.torque_mNm (millinewton-meters)",
+    "agent": "agent.spend_microusd (micro-USD per tool call)",
+    "clinical": "clinical.dose_ug (micrograms per bolus)",
+    "finance": "finance.notional_bps (notional basis points)"
+  }
+}

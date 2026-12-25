@@ -76,3 +76,18 @@ python3 tools/format_trace.py samples/openshell_agent_spend_ceiling_1k.csv 25000
 
 ### C. NVIDIA Brev Launchable Notebook
 Open `notebooks/oikonomia_brev_launchable.ipynb` in Jupyter or NVIDIA Brev to benchmark container scheduler wakeup spikes side-by-side against physical AWS F2 (`VU47P`, `agfi-094199e7954cd87a2`) receipts.
+
+## Self-Serve Smoke Test, Automated Paywall & Offline Verifier (`OIK-TRACE-v1`)
+
+Validate any 4-column `OIK-TRACE-v1` CSV (`schemas/oik-trace-v1.schema.json`) locally with zero software FPGA simulation, generate a watermarked Tier 1 smoke packet (`<=1,000` rows) or trigger Tier 2 Certified Replay (`>1,000` rows / `--certified`), and verify `in-toto` v1 hardware receipts offline:
+
+```bash
+# 1. Tier 1 Free Smoke Validation (<=1,000 rows -> watermarked SMOKE_RECEIPT.json)
+python3 tools/oik_smoke.py samples/ros2_servo_100us_1k.csv --vertical robotics --cap 250000
+
+# 2. Tier 2 Certified Hardware Replay (>1,000 rows or --certified -> $1,500 Stripe Checkout)
+python3 tools/oik_smoke.py samples/openshell_agent_spend_ceiling_1k.csv --vertical agent --certified
+
+# 3. One-Command Offline in-toto Verification + Dynamic GitHub README Badge
+python3 tools/oik_verify.py receipts/oikonomia_reference_attestation.intoto.json --trace receipts/oikonomia_multivertical_silicon_receipt.json --badge
+```
