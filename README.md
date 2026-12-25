@@ -91,3 +91,30 @@ python3 tools/oik_smoke.py samples/openshell_agent_spend_ceiling_1k.csv --vertic
 # 3. One-Command Offline in-toto Verification + Dynamic GitHub README Badge
 python3 tools/oik_verify.py receipts/oikonomia_reference_attestation.intoto.json --trace receipts/oikonomia_multivertical_silicon_receipt.json --badge
 ```
+
+## Multi-Domain NVIDIA Ecosystem Taps, MCP Server, GitHub Action & Partner Kit
+
+Every domain normalizer below converts real logs into the exact same 4-column `OIK-TRACE-v1` integer protocol (`cmd_val,cmd_epoch,auth_ok,commit_flag`) with **zero software FPGA mocks** and **zero RTL changes**:
+
+| Domain / NVIDIA Stack Hook | MIT CLI Adapter / Module | Command Quickstart (`--demo` or Live Input) |
+| :--- | :--- | :--- |
+| **Isaac Sim 6.2 / ROS 2 Live Topics** | `tools/isaac_to_oikonomia.py` | `python3 tools/isaac_to_oikonomia.py --demo --out samples/ros2_1k.csv` |
+| **Isaac Lab-Arena / Alpamayo / Offline `.mcap`** | `tools/mcap_ros2_to_oikonomia.py` | `python3 tools/mcap_ros2_to_oikonomia.py --demo --out samples/arena_1k.csv` |
+| **NemoClaw / OpenShell / MCP Spend Gate** | `tools/nemoclaw_mcp_to_oikonomia.py` | `python3 tools/nemoclaw_mcp_to_oikonomia.py --demo --out samples/nc_1k.csv` |
+| **NVIDIA `garak` Adversarial Red-Team JSONL** | `tools/garak_to_oikonomia.py` | `python3 tools/garak_to_oikonomia.py --demo --out samples/garak_1k.csv` |
+| **NVIDIA NeMo Relay Durable Sim Agents** | `tools/nemo_relay_to_oikonomia.py` | `python3 tools/nemo_relay_to_oikonomia.py --demo --out samples/relay_1k.csv` |
+| **NVIDIA Holoscan Finance 1.0 & Surgical 5.0** | `tools/holoscan_to_oikonomia.py` | `python3 tools/holoscan_to_oikonomia.py --mode finance --demo` |
+| **AI Factory Power & Cooling (`DSX Air` / Redfish)** | `tools/aifactory_power_to_oikonomia.py` | `python3 tools/aifactory_power_to_oikonomia.py --demo` |
+| **Orbital Space Compute & CCSDS Thrusters** | `tools/space_ccsds_to_oikonomia.py` | `python3 tools/space_ccsds_to_oikonomia.py --demo` |
+| **Stdio MCP Pre-Flight Logger Server** | `tools/oik_mcp_preflight_server.py` | `python3 tools/oik_mcp_preflight_server.py --self-test` |
+| **Pre-510(k) PCCP / Pre-Halos ISO 10218 / OWASP Annex** | `tools/oik_pccp_export.py` | `python3 tools/oik_pccp_export.py receipts/oikonomia_reference_attestation.intoto.json` |
+| **Wholesale (`$1,200`) & Academic (`$0`) Programs** | `docs/WHOLESALE_AND_ACADEMIC_PROGRAM.md` | Net-15 partner kit, audit intake clause & `CITATION.cff` rules |
+
+### Drop-In GitHub Actions CI/CD Pull-Request Gate (`action.yml`)
+```yaml
+- uses: joeiko3424-svg/oikonomia-hil-receipts@main
+  with:
+    trace_csv: samples/ros2_servo_100us_1k.csv
+    vertical: robotics
+    cap_limit: '250000'
+```

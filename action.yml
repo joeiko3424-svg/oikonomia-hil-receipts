@@ -1,0 +1,75 @@
+name: "Oikonomia Layer-0 HIL Safety Gate (OIK-TRACE-v1)"
+description: "Validate OIK-TRACE-v1 4-column traces across Robotics, Agents, Healthcare, Finance, AI Factories & Space, and verify offline in-toto AWS F2 FPGA receipts."
+author: "Oikonomia Architektur, Inc."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  trace_csv:
+    description: "Path to 4-column OIK-TRACE-v1 CSV trace"
+    required: true
+  vertical:
+    description: "Target domain: robotics | agent | clinical | finance"
+    required: false
+    default: "robotics"
+  cap_limit:
+    description: "Hardware uint64 cap_limit ceiling"
+    required: false
+    default: "250000"
+  attestation:
+    description: "Optional path to *.intoto.json hardware receipt for offline verification"
+    required: false
+    default: ""
+  pubkey:
+    description: "Optional path to Ed25519 PEM public key for DSSE verification"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Oikonomia OIK-TRACE-v1 Gate & Step Summary
+      shell: bash
+      env:
+        INPUT_TRACE: ${{ inputs.trace_csv }}
+        INPUT_VERTICAL: ${{ inputs.vertical }}
+        INPUT_CAP: ${{ inputs.cap_limit }}
+        INPUT_ATTESTATION: ${{ inputs.attestation }}
+        INPUT_PUBKEY: ${{ inputs.pubkey }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        SUMMARY_FILE="${GITHUB_STEP_SUMMARY:-/dev/null}"
+        echo "## Oikonomia Layer-0 HIL Verification Summary (\`OIK-TRACE-v1\`)" >> "$SUMMARY_FILE"
+        echo "- **Physical Hardware Anchor:** AWS EC2 \`f2.6xlarge\` (\`AMD/Xilinx VU47P\`, signed AFI \`agfi-094199e7954cd87a2\`, \`0x4F494B32\`)" >> "$SUMMARY_FILE"
+        echo "- **Trace Input:** \`${INPUT_TRACE}\` (\`${INPUT_VERTICAL}\`, cap=\`${INPUT_CAP}\`)" >> "$SUMMARY_FILE"
+        echo "" >> "$SUMMARY_FILE"
+
+        if [ -n "${INPUT_ATTESTATION}" ]; then
+          PUB_ARGS=()
+          if [ -n "${INPUT_PUBKEY}" ]; then
+            PUB_ARGS=(--pubkey "${INPUT_PUBKEY}")
+          fi
+          OUT=$(python3 "${ACTION_DIR}/tools/oik_verify.py" "${INPUT_ATTESTATION}" --trace "${INPUT_TRACE}" "${PUB_ARGS[@]}" --badge)
+          echo "$OUT"
+          echo "\`\`\`text" >> "$SUMMARY_FILE"
+          echo "$OUT" >> "$SUMMARY_FILE"
+          echo "\`\`\`" >> "$SUMMARY_FILE"
+        else
+          set +e
+          OUT=$(python3 "${ACTION_DIR}/tools/oik_smoke.py" "${INPUT_TRACE}" --vertical "${INPUT_VERTICAL}" --cap "${INPUT_CAP}" --out "${RUNNER_TEMP:-/tmp}/oik_ci_packet.json" 2>&1)
+          CODE=$?
+          set -e
+          echo "$OUT"
+          echo "\`\`\`text" >> "$SUMMARY_FILE"
+          echo "$OUT" >> "$SUMMARY_FILE"
+          echo "\`\`\`" >> "$SUMMARY_FILE"
+          if [ "$CODE" -eq 2 ]; then
+            echo "" >> "$SUMMARY_FILE"
+            echo "> **Unattested Production Trace (>1,000 rows):** Order a Certified Bare-Metal AWS F2 HIL Replay (\$1,500) or connect an Enterprise CI/CD key at https://oikonomia-platform.com/silicon" >> "$SUMMARY_FILE"
+            exit 2
+          elif [ "$CODE" -ne 0 ]; then
+            exit "$CODE"
+          fi
+        fi
