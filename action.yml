@@ -1,5 +1,5 @@
 name: "Oikonomia Layer-0 HIL Safety Gate (OIK-TRACE-v1)"
-description: "Validate OIK-TRACE-v1 4-column traces across Robotics, Agents, Healthcare, Finance, AI Factories & Space, and verify offline in-toto AWS F2 FPGA receipts."
+description: 'Validate OIK-TRACE-v1 traces & verify offline AWS F2 FPGA in-toto Ed25519 HIL safety receipts in CI/CD.'
 author: "Oikonomia Architektur, Inc."
 branding:
   icon: "shield"
