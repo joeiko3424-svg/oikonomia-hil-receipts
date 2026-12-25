@@ -118,3 +118,19 @@ Every domain normalizer below converts real logs into the exact same 4-column `O
     vertical: robotics
     cap_limit: '250000'
 ```
+
+### Wave-2 Physical AI, DPU, Enterprise Solver, 6G RAN, QPU & SARIF Extensions
+
+| Emerging NVIDIA Ecosystem Workflow | MIT CLI Module | Quickstart (`--demo` or Live Telemetry) |
+| :--- | :--- | :--- |
+| **Halos SAFE & DRIVE AGX Thor AV Bounds** | `tools/halos_safe_drive_to_oikonomia.py` | `python3 tools/halos_safe_drive_to_oikonomia.py --demo` |
+| **SOMA Retargeter & Cosmos 3 Humanoid Motion** | `tools/soma_cosmos_humanoid_to_oikonomia.py` | `python3 tools/soma_cosmos_humanoid_to_oikonomia.py --demo` |
+| **BlueField-4 Sentry & DOCA Pre-Flight Gate** | `tools/bluefield_sentry_doca_to_oikonomia.py` | `python3 tools/bluefield_sentry_doca_to_oikonomia.py --demo` |
+| **cuOpt MIP Solvers & Auto-Ontology Commitments** | `tools/cuopt_auto_ontology_to_oikonomia.py` | `python3 tools/cuopt_auto_ontology_to_oikonomia.py --demo` |
+| **Verifiable OCI-Packaged Agent Skills** | `tools/oci_skill_manifest_to_oikonomia.py` | `python3 tools/oci_skill_manifest_to_oikonomia.py --demo` |
+| **NeMo Gym Chip-Design & Factory Ops Agents** | `tools/nemo_gym_eda_to_oikonomia.py` | `python3 tools/nemo_gym_eda_to_oikonomia.py --demo` |
+| **NVIDIA Aerial Sense 6G & Telecom RAN EIRP** | `tools/aerial_sense_ran_to_oikonomia.py` | `python3 tools/aerial_sense_ran_to_oikonomia.py --demo` |
+| **Groq 3 LPX & Slurm HRES Hybrid QPU Control** | `tools/qpu_groqlpx_control_to_oikonomia.py` | `python3 tools/qpu_groqlpx_control_to_oikonomia.py --demo` |
+| **GitHub Code Scanning SARIF v2.1.0 Exporter** | `tools/oik_sarif_export.py` | `python3 tools/oik_sarif_export.py samples/ros2_servo_100us_1k.csv` |
+| **Mega Omniverse & Multi-Agent Fleet Bundler** | `tools/oik_fleet_rollout_pack.py` | `python3 tools/oik_fleet_rollout_pack.py --demo --units 8 --steps-per-unit 300` |
+
